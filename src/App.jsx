@@ -1,0 +1,32 @@
+import { useCallback, useState } from 'react'
+import Navbar from './components/Navbar'
+import Hero from './components/Hero'
+import Mission from './components/Mission'
+import WhyTailTrail from './components/WhyTailTrail'
+import ParkFinder from './components/ParkFinder'
+import Testimonials from './components/Testimonials'
+import CtaBanner from './components/CtaBanner'
+import Footer from './components/Footer'
+import MapModal from './components/MapModal'
+import { DogStatusProvider } from './components/DogStatus'
+
+export default function App() {
+  const [mapOpen, setMapOpen] = useState(false)
+  const openMap = useCallback(() => setMapOpen(true), [])
+  const closeMap = useCallback(() => setMapOpen(false), [])
+  return (
+    <DogStatusProvider>
+      <Navbar />
+      <main>
+        <Hero />
+        <Mission onExpand={openMap} />
+        <WhyTailTrail />
+        <ParkFinder onExpand={openMap} />
+        <Testimonials />
+        <CtaBanner />
+      </main>
+      <Footer />
+      <MapModal open={mapOpen} onClose={closeMap} />
+    </DogStatusProvider>
+  )
+}
