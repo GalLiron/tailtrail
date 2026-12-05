@@ -18,7 +18,7 @@ export default function PhoneMockup({ onExpand }) {
             <span className="grid h-6 w-6 place-items-center rounded-full bg-[#6B6E76]"><User size={13} /></span>
           </div>
         </div>
-        <div className="relative h-[400px] sm:h-[440px]">
+        <div className="relative isolate h-[400px] sm:h-[440px]">
           <LeafletMap variant="phone" showDogs parks={parks} onExpand={onExpand} />
         </div>
         <div className="flex items-center justify-around bg-[#4A4D55] px-2 py-2.5 text-[#B9BCC4]">

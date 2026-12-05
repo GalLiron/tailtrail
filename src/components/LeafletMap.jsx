@@ -55,7 +55,7 @@ export default function LeafletMap({
   const withDistance = (p) => ({ ...p, distance: formatKm(distanceKm(center, p)) })
 
   return (
-    <div className="absolute inset-0">
+    <div className="absolute inset-0 isolate">
       <MapContainer
         center={[center.lat, center.lng]}
         zoom={cfg.zoom}

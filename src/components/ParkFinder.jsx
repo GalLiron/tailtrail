@@ -40,7 +40,7 @@ export default function ParkFinder({ onExpand }) {
           ))}
         </div>
         <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_320px]">
-          <div className="relative h-[360px] overflow-hidden rounded-3xl border-2 border-ink shadow-md md:h-[460px]">
+          <div className="relative isolate h-[360px] overflow-hidden rounded-3xl border-2 border-ink shadow-md md:h-[460px]">
             <LeafletMap variant="embed" parks={visible} selected={selected} onSelect={setSelectedId} />
             <LiveBadge />
           </div>
