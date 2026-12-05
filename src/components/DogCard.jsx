@@ -6,7 +6,7 @@ export default function DogCard({ dog, onClose, compact = false }) {
   const { status, toggle } = useDogStatus()
   const s = status[dog.id]
   return (
-    <div className={`relative rounded-3xl border-2 border-ink bg-white p-3 shadow-md ${compact ? 'w-full max-w-[240px]' : 'w-64'}`}>
+    <div className={`relative rounded-3xl border-2 border-ink bg-white p-3 shadow-md ${compact ? 'w-[220px]' : 'w-64'}`}>
       <button onClick={onClose} className="absolute right-2 top-2 rounded-full p-1 text-ink/60 hover:bg-cream" aria-label="Close">
         <X size={14} />
       </button>

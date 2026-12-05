@@ -1,9 +1,10 @@
 import { ArrowLeft, Heart, MessageSquare, Navigation, Search, User } from 'lucide-react'
-import MapView from './MapView'
+import LeafletMap from './LeafletMap'
 import DogAvatar from './DogAvatar'
-import { dogs, parks } from '../data'
+import { useNearby } from './Nearby'
 
 export default function PhoneMockup({ onExpand }) {
+  const { parks } = useNearby()
   return (
     <div className="rounded-[2.5rem] border-[10px] border-[#1B1F2A] bg-[#F1F4F4] p-3 shadow-xl">
       <div className="relative mx-auto w-[260px] overflow-hidden rounded-[2rem] border-[6px] border-[#3A3D45] bg-[#3A3D45] sm:w-[290px]">
@@ -18,7 +19,7 @@ export default function PhoneMockup({ onExpand }) {
           </div>
         </div>
         <div className="relative h-[400px] sm:h-[440px]">
-          <MapView variant="phone" dogs={dogs} parks={parks.slice(0, 2)} onExpand={onExpand} />
+          <LeafletMap variant="phone" showDogs parks={parks} onExpand={onExpand} />
         </div>
         <div className="flex items-center justify-around bg-[#4A4D55] px-2 py-2.5 text-[#B9BCC4]">
           <span className="rounded-lg bg-white p-0.5"><DogAvatar look="buddy" bg="#fff" className="h-6 w-6" /></span>

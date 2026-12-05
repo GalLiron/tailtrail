@@ -1,11 +1,13 @@
 import { useEffect } from 'react'
 import { X } from 'lucide-react'
-import MapView from './MapView'
+import LeafletMap from './LeafletMap'
 import DogAvatar from './DogAvatar'
 import ParkPin from './ParkPin'
-import { dogs, parks } from '../data'
+import { useNearby } from './Nearby'
+import { CategoryIcon } from './mapIcons'
 
 export default function MapModal({ open, onClose }) {
+  const { parks, businesses, live } = useNearby()
   useEffect(() => {
     if (!open) return
     const onKey = (e) => e.key === 'Escape' && onClose()
@@ -27,13 +29,14 @@ export default function MapModal({ open, onClose }) {
             <div className="flex flex-wrap items-center gap-x-4 text-xs font-semibold text-ink/70">
               <span className="flex items-center gap-1"><DogAvatar look="buddy" className="h-4 w-4" /> Dogs nearby</span>
               <span className="flex items-center gap-1"><ParkPin className="h-4 w-3" /> Dog parks</span>
-              <span>Tap any marker for details</span>
+              <span className="flex items-center gap-1"><CategoryIcon category="vet" size={12} /> Pet services</span>
+              <span>Tap any marker for details{live ? '' : ' · sample places (live search unavailable)'}</span>
             </div>
           </div>
           <button onClick={onClose} className="rounded-full border-2 border-ink bg-peach p-2 hover:bg-apricot" aria-label="Close map"><X size={18} /></button>
         </div>
         <div className="relative flex-1">
-          <MapView variant="full" dogs={dogs} parks={parks} />
+          <LeafletMap variant="full" showDogs parks={parks} businesses={businesses} />
         </div>
       </div>
     </div>
