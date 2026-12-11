@@ -11,6 +11,7 @@ import Footer from './components/Footer'
 import MapModal from './components/MapModal'
 import { DogStatusProvider } from './components/DogStatus'
 import { NearbyProvider } from './components/Nearby'
+import { ParkChatProvider } from './components/ParkChat'
 import { StraysProvider } from './components/Strays'
 
 export default function App() {
@@ -22,6 +23,7 @@ export default function App() {
       <NearbyProvider>
       <StraysProvider>
       <MapFiltersProvider>
+      <ParkChatProvider>
       <Navbar />
       <main>
         <Hero />
@@ -33,6 +35,7 @@ export default function App() {
       </main>
       <Footer />
       <MapModal open={mapOpen} onClose={closeMap} />
+      </ParkChatProvider>
       </MapFiltersProvider>
       </StraysProvider>
       </NearbyProvider>
