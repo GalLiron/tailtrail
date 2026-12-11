@@ -1,14 +1,14 @@
 export const dogs = [
   {
-    id: 'buddy', name: 'Buddy', breed: 'Labrador Retriever', age: '2 years old', tags: ['Dog-friendly', 'People-friendly', 'Loves fetch'], look: 'buddy',
+    id: 'buddy', name: 'Buddy', owner: 'Noam', breed: 'Labrador Retriever', age: '2 years old', tags: ['Dog-friendly', 'People-friendly', 'Loves fetch'], look: 'buddy',
     dLat: 0.0035, dLng: -0.004,
   },
   {
-    id: 'daisy', name: 'Daisy', breed: 'Cavalier King Charles', age: '4 years old', tags: ['People-friendly', 'Calm', 'Shy with big dogs'], look: 'daisy',
+    id: 'daisy', name: 'Daisy', owner: 'Shira', breed: 'Cavalier King Charles', age: '4 years old', tags: ['People-friendly', 'Calm', 'Shy with big dogs'], look: 'daisy',
     dLat: 0.006, dLng: 0.005,
   },
   {
-    id: 'rocky', name: 'Rocky', breed: 'Doberman Mix', age: '3 years old', tags: ['High energy', 'Needs space', 'Not dog-friendly'], look: 'rocky',
+    id: 'rocky', name: 'Rocky', owner: 'Eli', breed: 'Doberman Mix', age: '3 years old', tags: ['High energy', 'Needs space', 'Not dog-friendly'], look: 'rocky',
     dLat: -0.004, dLng: 0.006,
   },
 ]

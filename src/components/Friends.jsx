@@ -1,8 +1,10 @@
-import { MapPin, UserMinus, UserPlus, Users } from 'lucide-react'
+import { CalendarDays, CalendarPlus, MapPin, MessageCircle, UserMinus, UserPlus, Users } from 'lucide-react'
 import DogAvatar from './DogAvatar'
 import { useDogStatus } from './DogStatus'
 import { useAllMapItems, useMapFilters } from '../map/MapFilters'
 import { timeAgo } from '../strays'
+import { DogChatButton, downloadIcs, useDogChat, useDogChats } from './DogChat'
+import { formatPlayDate, upcomingPlayDates } from '../dogChat'
 
 // The dogs you tapped Connect on, newest first.
 export function useFriends() {
@@ -17,6 +19,10 @@ export default function Friends() {
   const friends = useFriends()
   const { connectedAt, toggle } = useDogStatus()
   const { setFilter, setSelectedId } = useMapFilters()
+  const { chats } = useDogChats()
+  const chat = useDogChat()
+  const playDates = upcomingPlayDates(chats, friends.map((d) => d.id))
+  const byId = Object.fromEntries(friends.map((d) => [d.id, d]))
 
   const showOnMap = (id) => {
     setFilter('all')
@@ -29,7 +35,7 @@ export default function Friends() {
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <div className="text-center">
           <h2 className="text-4xl font-extrabold md:text-5xl">Your Pack 🐾</h2>
-          <p className="mt-2 text-lg text-ink/80">The dogs you connected with. You'll see when they're nearby.</p>
+          <p className="mt-2 text-lg text-ink/80">The dogs you connected with. Message their owners and plan play dates.</p>
         </div>
 
         {friends.length === 0 ? (
@@ -44,6 +50,26 @@ export default function Friends() {
             <p className="mt-6 text-center text-sm font-bold text-ink/70">
               {friends.length} {friends.length === 1 ? 'friend' : 'friends'}
             </p>
+            {playDates.length > 0 && (
+              <div className="mx-auto mt-6 max-w-2xl rounded-3xl border-2 border-ink bg-white p-4 shadow-md">
+                <p className="flex items-center gap-2 font-heading text-lg font-bold"><CalendarDays size={18} className="text-burgundy" /> Upcoming play dates</p>
+                <ul className="mt-2 divide-y-2 divide-ink/10">
+                  {playDates.map((p) => (
+                    <li key={p.msgId} className="flex flex-wrap items-center gap-3 py-2">
+                      <DogAvatar look={byId[p.dogId].look} bg="#F8D7A9" title={byId[p.dogId].name} className="h-10 w-10 shrink-0 rounded-full" />
+                      <div className="min-w-0 flex-1">
+                        <p className="text-sm font-bold">{byId[p.dogId].name} · {formatPlayDate(p)}</p>
+                        <p className="truncate text-xs text-ink/70" dir="auto">{p.place}</p>
+                      </div>
+                      <div className="flex gap-2">
+                        <button onClick={() => chat.open(byId[p.dogId])} className="rounded-full border-2 border-ink bg-apricot p-1.5 hover:bg-peach" aria-label={`Open chat with ${byId[p.dogId].name}`}><MessageCircle size={14} /></button>
+                        <button onClick={() => downloadIcs(p, byId[p.dogId].name)} className="rounded-full border-2 border-ink bg-white p-1.5 hover:bg-cream" aria-label="Add to calendar"><CalendarPlus size={14} /></button>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {friends.map((d) => (
                 <li key={d.id} className="flex flex-col rounded-3xl border-2 border-ink bg-white p-4 shadow-md">
@@ -62,7 +88,8 @@ export default function Friends() {
                       <span key={t} className="rounded-full bg-apricot px-2 py-0.5 text-[10px] font-bold">{t}</span>
                     ))}
                   </div>
-                  <div className="mt-auto grid grid-cols-2 gap-2 pt-3">
+                  <DogChatButton dog={d} label="Message & plan a play date" className="mt-3 w-full" />
+                  <div className="mt-auto grid grid-cols-2 gap-2 pt-2">
                     <button
                       onClick={() => showOnMap(d.id)}
                       className="flex items-center justify-center gap-1 rounded-full border-2 border-ink bg-peach px-2 py-1.5 text-xs font-bold transition hover:bg-apricot"
