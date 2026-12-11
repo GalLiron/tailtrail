@@ -1,6 +1,7 @@
 import { Clock, MapPin, Navigation, X } from 'lucide-react'
 import { directionsUrl } from '../geo'
 import { ParkChatButton } from './ParkChat'
+import StarRating from './StarRating'
 
 export default function ParkCard({ park, onClose, className = 'w-60' }) {
   return (
@@ -24,6 +25,7 @@ export default function ParkCard({ park, onClose, className = 'w-60' }) {
       ) : (
         <p className="mt-2 text-xs text-ink/60">No amenities listed on OpenStreetMap yet.</p>
       )}
+      <StarRating placeId={park.id} name={park.name} />
       <div className="mt-3 flex flex-wrap gap-2">
         <a href={directionsUrl(park)} target="_blank" rel="noreferrer"
           className="inline-flex items-center gap-1 rounded-full border-2 border-ink bg-peach px-3 py-1 text-xs font-bold text-ink hover:bg-apricot">
