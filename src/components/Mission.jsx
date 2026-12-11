@@ -8,7 +8,7 @@ const pills = [
   { icon: Star, text: 'Follow your favourite neighbourhood dogs' },
 ]
 
-export default function Mission({ onExpand }) {
+export default function Mission() {
   return (
     <section id="features" className="paw-bg py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
@@ -24,10 +24,10 @@ export default function Mission({ onExpand }) {
                 {text}
               </li>
             ))}
-            <li className="pl-2 pt-2 text-sm font-semibold text-ink/70">👉 Tap the dogs and the park pin on the phone to try it.</li>
+            <li className="pl-2 pt-2 text-sm font-semibold text-ink/70">👉 Tap the phone to see the dogs near you on the live map.</li>
           </ul>
           <div className="flex justify-center">
-            <PhoneMockup onExpand={onExpand} />
+            <PhoneMockup />
           </div>
         </div>
       </div>
