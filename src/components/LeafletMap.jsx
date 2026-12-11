@@ -5,16 +5,16 @@ import { LocateFixed, Loader2, Maximize2 } from 'lucide-react'
 import DogCard from './DogCard'
 import ParkCard from './ParkCard'
 import BusinessCard from './BusinessCard'
-import { businessIcon, dogIcon, parkIcon } from './mapIcons'
+import { businessIcon, dogIcon, meIcon, parkIcon } from './mapIcons'
 import { useDogStatus } from './DogStatus'
 import { useNearby } from './Nearby'
 import { dogs as dogData } from '../data'
 import { distanceKm, formatKm, offset } from '../geo'
 
 const VARIANTS = {
-  phone: { zoom: 14, dog: 40, pin: 32, card: 'w-[220px]', zoomControl: false },
-  embed: { zoom: 14, dog: 48, pin: 38, card: 'w-64', zoomControl: true },
-  full: { zoom: 15, dog: 56, pin: 44, card: 'w-64', zoomControl: true },
+  phone: { zoom: 14, dog: 40, pin: 32, card: 'w-[220px]', zoomControl: false, me: 18 },
+  embed: { zoom: 14, dog: 48, pin: 38, card: 'w-64', zoomControl: true, me: 20 },
+  full: { zoom: 15, dog: 56, pin: 44, card: 'w-64', zoomControl: true, me: 22 },
 }
 
 function Recenter({ center, zoom }) {
@@ -117,6 +117,14 @@ export default function LeafletMap({
             </Marker>
           )
         })}
+
+        {locating === 'found' && (
+          <Marker position={[center.lat, center.lng]} icon={meIcon(cfg.me)} title="You are here" zIndexOffset={1000}>
+            <ClosablePopup>
+              <div className="rounded-full border-2 border-ink bg-white px-3 py-1 text-xs font-bold shadow-md">You are here</div>
+            </ClosablePopup>
+          </Marker>
+        )}
       </MapContainer>
 
       <button

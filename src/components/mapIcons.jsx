@@ -49,3 +49,12 @@ export const businessIcon = (category, selected) =>
       popupAnchor: [0, -s / 2],
     })
   })
+
+export const meIcon = (size) =>
+  memo(`me:${size}`, () => L.divIcon({
+    className: '',
+    html: `<div class="tt-me" style="width:${size}px;height:${size}px"><span class="tt-me-pulse"></span><span class="tt-me-dot"></span></div>`,
+    iconSize: [size, size],
+    iconAnchor: [size / 2, size / 2],
+    popupAnchor: [0, -size / 2],
+  }))
