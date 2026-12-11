@@ -1,13 +1,13 @@
 import { useEffect } from 'react'
 import { X } from 'lucide-react'
 import LeafletMap from './LeafletMap'
-import DogAvatar from './DogAvatar'
-import ParkPin from './ParkPin'
 import { useNearby } from './Nearby'
-import { CategoryIcon } from './mapIcons'
+import FilterChips from '../map/FilterChips'
+import { useMapItems } from '../map/MapFilters'
 
 export default function MapModal({ open, onClose }) {
-  const { parks, businesses, live } = useNearby()
+  const { live } = useNearby()
+  const { dogs, parks, businesses } = useMapItems()
   useEffect(() => {
     if (!open) return
     const onKey = (e) => e.key === 'Escape' && onClose()
@@ -26,17 +26,13 @@ export default function MapModal({ open, onClose }) {
         <div className="flex items-center justify-between gap-3 border-b-2 border-ink/10 px-4 py-3">
           <div>
             <h3 className="text-2xl font-extrabold text-burgundy">Your neighbourhood</h3>
-            <div className="flex flex-wrap items-center gap-x-4 text-xs font-semibold text-ink/70">
-              <span className="flex items-center gap-1"><DogAvatar look="buddy" className="h-4 w-4" /> Dogs nearby</span>
-              <span className="flex items-center gap-1"><ParkPin className="h-4 w-3" /> Dog parks</span>
-              <span className="flex items-center gap-1"><CategoryIcon category="vet" size={12} /> Pet services</span>
-              <span>Tap any marker for details{live ? '' : ' · sample places (live search unavailable)'}</span>
-            </div>
+            <p className="text-xs font-semibold text-ink/70">Tap any marker for details{live ? '' : ' · sample places (live search unavailable)'}</p>
           </div>
           <button onClick={onClose} className="rounded-full border-2 border-ink bg-peach p-2 hover:bg-apricot" aria-label="Close map"><X size={18} /></button>
         </div>
+        <FilterChips className="border-b-2 border-ink/10 px-4 py-2 [&>div]:flex-nowrap [&>div]:overflow-x-auto [&>div]:pb-1" center={false} />
         <div className="relative flex-1">
-          <LeafletMap variant="full" showDogs parks={parks} businesses={businesses} />
+          <LeafletMap variant="full" dogs={dogs} parks={parks} businesses={businesses} />
         </div>
       </div>
     </div>

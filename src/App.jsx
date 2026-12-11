@@ -3,8 +3,8 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Mission from './components/Mission'
 import WhyTailTrail from './components/WhyTailTrail'
-import ParkFinder from './components/ParkFinder'
-import PetServices from './components/PetServices'
+import MapExplorer from './map/MapExplorer'
+import { MapFiltersProvider } from './map/MapFilters'
 import Testimonials from './components/Testimonials'
 import CtaBanner from './components/CtaBanner'
 import Footer from './components/Footer'
@@ -20,20 +20,21 @@ export default function App() {
   return (
     <DogStatusProvider>
       <NearbyProvider>
+      <MapFiltersProvider>
       <ParkChatProvider>
       <Navbar />
       <main>
         <Hero />
-        <Mission onExpand={openMap} />
+        <Mission />
         <WhyTailTrail />
-        <ParkFinder onExpand={openMap} />
-        <PetServices />
+        <MapExplorer onExpand={openMap} />
         <Testimonials />
         <CtaBanner />
       </main>
       <Footer />
       <MapModal open={mapOpen} onClose={closeMap} />
       </ParkChatProvider>
+      </MapFiltersProvider>
       </NearbyProvider>
     </DogStatusProvider>
   )
