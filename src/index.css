@@ -39,6 +39,8 @@ h1, h2, h3 { @apply font-heading; }
 .tt-pin { width: 100%; height: 100%; filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
 .tt-biz { display: grid; place-items: center; border-radius: 9999px; background: #F8D7A9; border: 2px solid #31150F; box-shadow: 0 2px 4px rgba(0,0,0,.2); }
 .tt-biz-selected { background: #D89C7A; }
+.tt-stray { display: grid; place-items: center; border-radius: 9999px; background: #F2B33D; color: #31150F; border: 2px solid #31150F; box-shadow: 0 2px 4px rgba(0,0,0,.25); }
+.tt-reporting .leaflet-container { cursor: crosshair; }
 .tt-popup .leaflet-popup-content-wrapper { background: transparent; box-shadow: none; padding: 0; border-radius: 0; }
 .tt-popup .leaflet-popup-content { margin: 0; width: auto !important; line-height: inherit; font-size: inherit; }
 .tt-popup .leaflet-popup-tip-container { display: none; }
