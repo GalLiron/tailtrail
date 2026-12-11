@@ -1,6 +1,7 @@
 import { Check, Ban, UserPlus, X } from 'lucide-react'
 import DogAvatar from './DogAvatar'
 import { useDogStatus } from './DogStatus'
+import { DogChatButton } from './DogChat'
 
 export default function DogCard({ dog, onClose, compact = false }) {
   const { status, toggle } = useDogStatus()
@@ -41,6 +42,7 @@ export default function DogCard({ dog, onClose, compact = false }) {
           {s === 'avoided' ? 'Avoided' : 'Avoid'}
         </button>
       </div>
+      {s !== 'avoided' && <DogChatButton dog={dog} label="Message & plan a play date" className="mt-2 w-full" />}
       {s && (
         <p className="mt-2 text-center text-[11px] font-semibold text-ink/70">
           {s === 'connected' ? `You'll see when ${dog.name} is nearby 🐾` : `We'll warn you when ${dog.name} is close.`}
