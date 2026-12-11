@@ -7,6 +7,7 @@ export const LAYERS = [
   { id: 'dogs', label: 'Dogs' },
   { id: 'parks', label: 'Dog parks' },
   ...Object.entries(BUSINESS_CATEGORIES).map(([id, label]) => ({ id, label })),
+  { id: 'strays', label: 'Strays' },
 ]
 
 export const PARK_FEATURES = ['Grass', 'Fenced', 'Shaded', 'Water Fountain']

@@ -1,6 +1,6 @@
 import L from 'leaflet'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { House, Scissors, ShoppingBag, Stethoscope } from 'lucide-react'
+import { Dog, House, Scissors, ShoppingBag, Stethoscope } from 'lucide-react'
 import DogAvatar from './DogAvatar'
 import ParkPin from './ParkPin'
 
@@ -54,6 +54,15 @@ export const meIcon = (size) =>
   memo(`me:${size}`, () => L.divIcon({
     className: '',
     html: `<div class="tt-me" style="width:${size}px;height:${size}px"><span class="tt-me-pulse"></span><span class="tt-me-dot"></span></div>`,
+    iconSize: [size, size],
+    iconAnchor: [size / 2, size / 2],
+    popupAnchor: [0, -size / 2],
+  }))
+
+export const strayIcon = (size) =>
+  memo(`stray:${size}`, () => L.divIcon({
+    className: '',
+    html: `<div class="tt-stray" style="width:${size}px;height:${size}px">${renderToStaticMarkup(<Dog size={size * 0.55} />)}</div>`,
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2],
     popupAnchor: [0, -size / 2],

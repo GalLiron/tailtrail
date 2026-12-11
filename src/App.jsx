@@ -12,6 +12,7 @@ import MapModal from './components/MapModal'
 import { DogStatusProvider } from './components/DogStatus'
 import { NearbyProvider } from './components/Nearby'
 import { ParkChatProvider } from './components/ParkChat'
+import { StraysProvider } from './components/Strays'
 
 export default function App() {
   const [mapOpen, setMapOpen] = useState(false)
@@ -20,6 +21,7 @@ export default function App() {
   return (
     <DogStatusProvider>
       <NearbyProvider>
+      <StraysProvider>
       <MapFiltersProvider>
       <ParkChatProvider>
       <Navbar />
@@ -35,6 +37,7 @@ export default function App() {
       <MapModal open={mapOpen} onClose={closeMap} />
       </ParkChatProvider>
       </MapFiltersProvider>
+      </StraysProvider>
       </NearbyProvider>
     </DogStatusProvider>
   )
