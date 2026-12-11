@@ -5,6 +5,7 @@ import Mission from './components/Mission'
 import WhyTailTrail from './components/WhyTailTrail'
 import MapExplorer from './map/MapExplorer'
 import { MapFiltersProvider } from './map/MapFilters'
+import Friends from './components/Friends'
 import Testimonials from './components/Testimonials'
 import CtaBanner from './components/CtaBanner'
 import Footer from './components/Footer'
@@ -30,6 +31,7 @@ export default function App() {
         <Mission />
         <WhyTailTrail />
         <MapExplorer onExpand={openMap} />
+        <Friends />
         <Testimonials />
         <CtaBanner />
       </main>
