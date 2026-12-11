@@ -34,10 +34,27 @@ export function rate(placeId, stars) {
   emit()
 }
 
+// Mock ratings so places don't start empty. Seeded from the place id, so a
+// place always gets the same mock numbers on every visit and device.
+function hash(str) {
+  let h = 2166136261
+  for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619)
+  return h >>> 0
+}
+
+function mockRating(placeId) {
+  const h = hash(String(placeId))
+  const count = 4 + (h % 57) // 4 to 60 ratings
+  const avg = 3.4 + ((h >>> 8) % 16) / 10 // 3.4 to 4.9 stars
+  return { sum: Math.round(avg * count), count }
+}
+
 export function summary(placeId) {
-  const r = all[placeId]
-  if (!r || !r.count) return { avg: 0, count: 0, mine: r?.mine ?? 0 }
-  return { avg: r.sum / r.count, count: r.count, mine: r.mine }
+  const r = all[placeId] ?? { sum: 0, count: 0, mine: 0 }
+  const mock = mockRating(placeId)
+  const sum = mock.sum + r.sum
+  const count = mock.count + r.count
+  return { avg: sum / count, count, mine: r.mine }
 }
 
 function subscribe(l) {
