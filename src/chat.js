@@ -6,6 +6,8 @@ export const MAX_NAME = 30
 const KEEP_HOURS = 24
 const LIMIT = 50
 
+import { seedMessages } from './chatSeed'
+
 // OSM ids look like "node/123"; keep storage keys simple.
 const docId = (parkId) => String(parkId).replace(/[^\w-]/g, '_')
 
@@ -18,9 +20,12 @@ const listeners = new Map()
 
 function localRead(parkId) {
   try {
-    const all = JSON.parse(localStorage.getItem(localKey(parkId))) ?? []
-    return all.filter((m) => m.createdAt >= since()).slice(-LIMIT)
-  } catch { return [] }
+    const stored = JSON.parse(localStorage.getItem(localKey(parkId))) ?? []
+    return [...seedMessages(parkId), ...stored]
+      .filter((m) => m.createdAt >= since())
+      .sort((a, b) => a.createdAt - b.createdAt)
+      .slice(-LIMIT)
+  } catch { return seedMessages(parkId) }
 }
 
 function localNotify(parkId) {
@@ -46,7 +51,7 @@ function localSubscribe(parkId, cb) {
 }
 
 async function localPost(parkId, msg) {
-  const msgs = [...localRead(parkId), { ...msg, id: crypto.randomUUID?.() ?? String(Math.random()), createdAt: Date.now() }]
+  const msgs = [...localRead(parkId).filter((m) => !String(m.id).startsWith('seed-')), { ...msg, id: crypto.randomUUID?.() ?? String(Math.random()), createdAt: Date.now() }]
   try { localStorage.setItem(localKey(parkId), JSON.stringify(msgs)) } catch { /* storage unavailable */ }
   localNotify(parkId)
 }
