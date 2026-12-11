@@ -41,6 +41,11 @@ h1, h2, h3 { @apply font-heading; }
 .tt-biz-selected { background: #D89C7A; }
 .tt-stray { display: grid; place-items: center; border-radius: 9999px; background: #F2B33D; color: #31150F; border: 2px solid #31150F; box-shadow: 0 2px 4px rgba(0,0,0,.25); }
 .tt-reporting .leaflet-container { cursor: crosshair; }
+.tt-me { position: relative; }
+.tt-me-dot { position: absolute; inset: 0; border-radius: 9999px; background: #2563EB; border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+.tt-me-pulse { position: absolute; inset: 0; border-radius: 9999px; background: rgba(37,99,235,.35); animation: tt-me-pulse 1.8s ease-out infinite; }
+@keyframes tt-me-pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(3); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tt-me-pulse { animation: none; transform: scale(1.8); opacity: .5; } }
 .tt-popup .leaflet-popup-content-wrapper { background: transparent; box-shadow: none; padding: 0; border-radius: 0; }
 .tt-popup .leaflet-popup-content { margin: 0; width: auto !important; line-height: inherit; font-size: inherit; }
 .tt-popup .leaflet-popup-tip-container { display: none; }

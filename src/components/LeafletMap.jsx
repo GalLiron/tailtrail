@@ -7,17 +7,16 @@ import ParkCard from './ParkCard'
 import BusinessCard from './BusinessCard'
 import StrayCard from './StrayCard'
 import StrayReport from './StrayReport'
-import { businessIcon, dogIcon, parkIcon, strayIcon } from './mapIcons'
+import { businessIcon, dogIcon, meIcon, parkIcon, strayIcon } from './mapIcons'
 import { useDogStatus } from './DogStatus'
 import { useNearby } from './Nearby'
 import { useStrays } from './Strays'
-import { dogs as dogData } from '../data'
-import { distanceKm, formatKm, offset } from '../geo'
+import { distanceKm, formatKm } from '../geo'
 
 const VARIANTS = {
-  phone: { zoom: 14, dog: 40, pin: 32, card: 'w-[220px]', zoomControl: false, stray: 28 },
-  embed: { zoom: 14, dog: 48, pin: 38, card: 'w-64', zoomControl: true, stray: 32 },
-  full: { zoom: 15, dog: 56, pin: 44, card: 'w-64', zoomControl: true, stray: 36 },
+  phone: { zoom: 14, dog: 40, pin: 32, card: 'w-[220px]', zoomControl: false, me: 18, stray: 28 },
+  embed: { zoom: 14, dog: 48, pin: 38, card: 'w-64', zoomControl: true, me: 20, stray: 32 },
+  full: { zoom: 15, dog: 56, pin: 44, card: 'w-64', zoomControl: true, me: 22, stray: 36 },
 }
 
 function Recenter({ center, zoom }) {
@@ -55,7 +54,7 @@ function CloseWith({ render }) {
 }
 
 export default function LeafletMap({
-  variant = 'embed', showDogs = false, parks = [], businesses = [],
+  variant = 'embed', dogs = [], parks = [], businesses = [],
   strays = [], canReportStray = false,
   selected, onSelect, onExpand,
 }) {
@@ -125,10 +124,19 @@ export default function LeafletMap({
           <Circle key={`area-${s.id}`} center={[s.lat, s.lng]} radius={s.radius ?? 150} pathOptions={STRAY_AREA} interactive={false} />
         ))}
         {strays.map((s) => (
-          <Marker key={s.id} position={[s.lat, s.lng]} icon={strayIcon(cfg.stray)} title="Stray sighting" zIndexOffset={300}>
-            <ClosablePopup>
-              <CloseWith render={(close) => <StrayCard stray={withDistance(s)} className={cfg.card} onClose={close} />} />
-            </ClosablePopup>
+          <Marker
+            key={s.id}
+            position={[s.lat, s.lng]}
+            icon={strayIcon(cfg.stray)}
+            eventHandlers={onSelect ? { click: () => onSelect(s.id) } : undefined}
+            title="Stray sighting"
+            zIndexOffset={300}
+          >
+            {!onSelect && (
+              <ClosablePopup>
+                <CloseWith render={(close) => <StrayCard stray={withDistance(s)} className={cfg.card} onClose={close} />} />
+              </ClosablePopup>
+            )}
           </Marker>
         ))}
 
@@ -140,18 +148,32 @@ export default function LeafletMap({
           </>
         )}
 
-        {showDogs && dogData.map((d) => {
-          const pos = offset(center, d.dLat, d.dLng)
-          return (
-            <Marker key={d.id} position={[pos.lat, pos.lng]} icon={dogIcon(d.look, status[d.id], cfg.dog)} title={d.name} zIndexOffset={500}>
+        {dogs.map((d) => (
+          <Marker
+            key={d.id}
+            position={[d.lat, d.lng]}
+            icon={dogIcon(d.look, status[d.id], cfg.dog)}
+            eventHandlers={onSelect ? { click: () => onSelect(d.id) } : undefined}
+            title={d.name}
+            zIndexOffset={500}
+          >
+            {!onSelect && (
               <ClosablePopup>
                 <CloseWith render={(close) => (
-                  <DogCard dog={{ ...d, distance: `${formatKm(distanceKm(center, pos))} away` }} compact={variant === 'phone'} onClose={close} />
+                  <DogCard dog={{ ...d, distance: `${formatKm(distanceKm(center, d))} away` }} compact={variant === 'phone'} onClose={close} />
                 )} />
               </ClosablePopup>
-            </Marker>
-          )
-        })}
+            )}
+          </Marker>
+        ))}
+
+        {locating === 'found' && (
+          <Marker position={[center.lat, center.lng]} icon={meIcon(cfg.me)} title="You are here" zIndexOffset={1000}>
+            <ClosablePopup>
+              <div className="rounded-full border-2 border-ink bg-white px-3 py-1 text-xs font-bold shadow-md">You are here</div>
+            </ClosablePopup>
+          </Marker>
+        )}
       </MapContainer>
 
       <button
