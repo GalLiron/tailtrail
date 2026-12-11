@@ -43,3 +43,8 @@ h1, h2, h3 { @apply font-heading; }
 .tt-popup .leaflet-popup-content { margin: 0; width: auto !important; line-height: inherit; font-size: inherit; }
 .tt-popup .leaflet-popup-tip-container { display: none; }
 .leaflet-control-attribution { font-size: 10px; }
+
+/* Safari: Leaflet panes are GPU layers (translate3d) that escape overflow/border-radius
+   clipping and can paint over the sticky navbar. Giving the clipping box its own
+   compositing layer makes Safari clip and stack the map correctly. */
+.map-clip { overflow: hidden; transform: translateZ(0); -webkit-transform: translateZ(0); }
