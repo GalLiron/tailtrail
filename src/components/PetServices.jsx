@@ -70,7 +70,7 @@ export default function PetServices() {
               ))}
             </ul>
           </div>
-          <div className="relative isolate order-1 h-[360px] overflow-hidden rounded-3xl border-2 border-ink shadow-md md:h-[500px] lg:order-2">
+          <div className="map-clip relative isolate order-1 h-[360px] rounded-3xl border-2 border-ink shadow-md md:h-[500px] lg:order-2">
             <LeafletMap variant="embed" businesses={visible} selected={selected} onSelect={setSelectedId} />
             <LiveBadge />
           </div>

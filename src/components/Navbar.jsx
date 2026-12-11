@@ -12,7 +12,7 @@ const links = [
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-ink/10 bg-cream/95 backdrop-blur">
+    <header className="sticky top-0 z-40 [transform:translateZ(0)] border-b-2 border-ink/10 bg-cream/95 backdrop-blur">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:px-6">
         <Logo />
         <ul className="hidden items-center gap-8 font-bold md:flex">
