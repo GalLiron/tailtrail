@@ -1,3 +1,5 @@
+export const AVATAR_LOOKS = ['buddy', 'daisy', 'rocky', 'max', 'luna', 'bella']
+
 const LOOKS = {
   buddy: { fur: '#E2A35C', ear: '#C98440', muzzle: '#F4CF98', ears: 'floppy' },
   daisy: { fur: '#FBF3E8', ear: '#9A4E2A', muzzle: '#FFFFFF', ears: 'floppy', patch: '#B9653A' },
