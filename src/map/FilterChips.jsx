@@ -1,6 +1,7 @@
 import { useNearby } from '../components/Nearby'
 import DogAvatar from '../components/DogAvatar'
 import ParkPin from '../components/ParkPin'
+import { Dog } from 'lucide-react'
 import { CategoryIcon } from '../components/mapIcons'
 import { LAYERS, PARK_FEATURES } from './layers'
 import { useLayerCounts, useMapFilters } from './MapFilters'
@@ -8,6 +9,7 @@ import { useLayerCounts, useMapFilters } from './MapFilters'
 export function LayerIcon({ id }) {
   if (id === 'dogs') return <DogAvatar look="buddy" className="h-[18px] w-[18px] shrink-0" />
   if (id === 'parks') return <ParkPin className="h-4 w-3 shrink-0" />
+  if (id === 'strays') return <span className="grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full border border-ink bg-[#F2B33D]"><Dog size={11} className="text-ink" /></span>
   return <CategoryIcon category={id} size={14} />
 }
 

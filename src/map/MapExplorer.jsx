@@ -3,15 +3,18 @@ import LeafletMap from '../components/LeafletMap'
 import LiveBadge from '../components/LiveBadge'
 import { useNearby } from '../components/Nearby'
 import { BUSINESS_CATEGORIES } from '../osm'
+import { STRAY_CONDITIONS, timeAgo } from '../strays'
 import FilterChips, { LayerIcon } from './FilterChips'
 import { LAYERS } from './layers'
 import { useMapFilters, useMapItems } from './MapFilters'
 import SelectedCard from './SelectedCard'
 
-const layerOf = ({ kind, item }) => (kind === 'dog' ? 'dogs' : kind === 'park' ? 'parks' : item.category)
+const LAYER_OF_KIND = { dog: 'dogs', park: 'parks', stray: 'strays' }
+const layerOf = ({ kind, item }) => LAYER_OF_KIND[kind] ?? item.category
 
 function subtitle({ kind, item }) {
   if (kind === 'dog') return item.breed
+  if (kind === 'stray') return `${STRAY_CONDITIONS[item.condition] ?? 'Stray'} · ${timeAgo(item.createdAt)}`
   if (kind === 'park') return item.features.length ? item.features.join(' · ') : 'Dog park'
   return item.address ?? BUSINESS_CATEGORIES[item.category]
 }
@@ -19,7 +22,7 @@ function subtitle({ kind, item }) {
 export default function MapExplorer({ onExpand }) {
   const { loading } = useNearby()
   const { filter, feature, selectedId, setSelectedId } = useMapFilters()
-  const { dogs, parks, businesses, list } = useMapItems()
+  const { dogs, parks, businesses, strays, list } = useMapItems()
   const selected = list.find((e) => e.item.id === selectedId)
   const filterLabel = (feature ? `${feature} parks` : LAYERS.find((l) => l.id === filter)?.label ?? 'places').toLowerCase()
 
@@ -40,6 +43,8 @@ export default function MapExplorer({ onExpand }) {
               dogs={dogs}
               parks={parks}
               businesses={businesses}
+              strays={strays}
+              canReportStray
               selected={selected?.item}
               onSelect={setSelectedId}
             />

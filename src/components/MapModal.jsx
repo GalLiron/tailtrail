@@ -7,7 +7,7 @@ import { useMapItems } from '../map/MapFilters'
 
 export default function MapModal({ open, onClose }) {
   const { live } = useNearby()
-  const { dogs, parks, businesses } = useMapItems()
+  const { dogs, parks, businesses, strays } = useMapItems()
   useEffect(() => {
     if (!open) return
     const onKey = (e) => e.key === 'Escape' && onClose()
@@ -32,7 +32,7 @@ export default function MapModal({ open, onClose }) {
         </div>
         <FilterChips className="border-b-2 border-ink/10 px-4 py-2 [&>div]:flex-nowrap [&>div]:overflow-x-auto [&>div]:pb-1" center={false} />
         <div className="relative flex-1">
-          <LeafletMap variant="full" dogs={dogs} parks={parks} businesses={businesses} />
+          <LeafletMap variant="full" dogs={dogs} parks={parks} businesses={businesses} strays={strays} canReportStray />
         </div>
       </div>
     </div>
