@@ -3,8 +3,9 @@ import StoreButtons from './StoreButtons'
 
 export default function Hero() {
   return (
-    <section id="top" className="paw-bg-hero overflow-hidden text-white">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 md:grid-cols-2 md:px-6 md:py-20">
+    <section id="top" className="paw-bg-hero flex min-h-[calc(100svh-66px)] items-center overflow-hidden text-white md:min-h-[calc(100svh-70px)]">
+      {/* Fills the screen below the sticky navbar (66px mobile, 70px desktop) */}
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-14 md:grid-cols-2 md:px-6 md:py-20">
         <div className="text-center md:text-left">
           <h1 className="text-5xl font-extrabold leading-[1.05] md:text-6xl lg:text-7xl">
             Sniff out friends.<br />
