@@ -5,6 +5,7 @@ import Logo from './Logo'
 const links = [
   { label: 'Features', href: '#features' },
   { label: 'Map', href: '#map' },
+  { label: 'My Dogs', href: '#my-dogs' },
   { label: 'Friends', href: '#friends' },
   { label: 'Reviews', href: '#reviews' },
 ]
