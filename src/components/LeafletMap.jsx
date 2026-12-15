@@ -23,19 +23,80 @@ const VARIANTS = {
   full: { zoom: 15, dog: 56, pin: 44, card: 'w-64', zoomControl: true, me: 22, meDog: 48, stray: 36 },
 }
 
-// Free, keyless OpenStreetMap basemap from OpenFreeMap (https://openfreemap.org).
+// Free, keyless OpenStreetMap basemap from OpenFreeMap (https://openfreemap.org),
+// drawn with MapLibre GL. If it can't load in this browser (no WebGL, blocked
+// request, slow network), fall back to Esri's free raster street map.
 const BASEMAP_STYLE = 'https://tiles.openfreemap.org/styles/liberty'
 const BASEMAP_ATTRIBUTION = '<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/" target="_blank">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>'
+const FALLBACK_URL = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}'
+const FALLBACK_ATTRIBUTION = 'Tiles &copy; Esri &mdash; Sources: Esri, HERE, Garmin, USGS, NGA, EPA, USDA, NPS, OpenStreetMap contributors'
+const VECTOR_TIMEOUT_MS = 12000
+
+function hasWebGL() {
+  try {
+    const c = document.createElement('canvas')
+    return !!(c.getContext('webgl2') || c.getContext('webgl'))
+  } catch { return false }
+}
 
 function BaseMap() {
   const map = useMap()
+  const [problem, setProblem] = useState(null)
   useEffect(() => {
-    const layer = maplibreGL({ style: BASEMAP_STYLE, attributionControl: false })
-    layer.getAttribution = () => BASEMAP_ATTRIBUTION
-    layer.addTo(map)
-    return () => { layer.remove() }
+    let layer = null
+    let failed = false
+    let timer = null
+    let rasterErrors = 0
+
+    const switchToRaster = (reason) => {
+      if (failed) return
+      failed = true
+      clearTimeout(timer)
+      console.warn(`[TailTrail] Vector basemap unavailable (${reason}); using raster fallback.`)
+      if (layer) layer.remove()
+      layer = L.tileLayer(FALLBACK_URL, { attribution: FALLBACK_ATTRIBUTION, maxZoom: 19 })
+      layer.on('tileload', () => setProblem(null))
+      layer.on('tileerror', () => {
+        rasterErrors += 1
+        if (rasterErrors === 4) {
+          console.warn('[TailTrail] Raster fallback tiles failing too.')
+          setProblem(`Map images couldn't load (${reason}; backup map blocked too)`)
+        }
+      })
+      layer.addTo(map)
+    }
+
+    if (!hasWebGL()) {
+      switchToRaster('WebGL is off in this browser')
+    } else {
+      try {
+        layer = maplibreGL({ style: BASEMAP_STYLE, attributionControl: false })
+        layer.getAttribution = () => BASEMAP_ATTRIBUTION
+        layer.addTo(map)
+        const gl = layer.getMaplibreMap()
+        timer = setTimeout(() => switchToRaster('map style took too long to load'), VECTOR_TIMEOUT_MS)
+        let styleLoaded = false
+        gl.once('style.load', () => { styleLoaded = true })
+        gl.once('load', () => clearTimeout(timer))
+        gl.on('error', (e) => {
+          const msg = e?.error?.message ?? 'unknown'
+          // A missing style or tile index means no map at all; a stray tile,
+          // font or icon error is harmless, so only those two trigger the backup.
+          if (!styleLoaded || msg.includes('tiles.openfreemap.org/planet')) switchToRaster(`map style error: ${msg}`)
+        })
+        gl.on('webglcontextlost', () => switchToRaster('WebGL context lost'))
+      } catch (e) {
+        switchToRaster(`map engine failed: ${e?.message ?? e}`)
+      }
+    }
+    return () => { clearTimeout(timer); failed = true; if (layer) layer.remove() }
   }, [map])
-  return null
+  if (!problem) return null
+  return (
+    <div className="pointer-events-none absolute inset-x-3 bottom-8 z-[450] rounded-xl border-2 border-ink bg-white/90 px-3 py-2 text-center text-xs font-bold">
+      {problem}
+    </div>
+  )
 }
 
 function Recenter({ center, zoom }) {
