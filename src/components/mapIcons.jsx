@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { Dog, House, Scissors, ShoppingBag, Stethoscope } from 'lucide-react'
 import DogAvatar from './DogAvatar'
 import ParkPin from './ParkPin'
+import { MyDogPicture } from './MyDogs'
 
 const ICONS = { vet: Stethoscope, petshop: ShoppingBag, grooming: Scissors, boarding: House }
 
@@ -58,6 +59,17 @@ export const meIcon = (size) =>
     iconAnchor: [size / 2, size / 2],
     popupAnchor: [0, -size / 2],
   }))
+
+// "You are here" as your own dog: its photo, or the avatar you picked. Not
+// memoised in the shared cache since a photo is a big data URL; callers keep it
+// in a useMemo keyed on the dog instead.
+export const myDogIcon = (dog, size) => L.divIcon({
+  className: '',
+  html: `<div class="tt-me tt-me-dog" style="width:${size}px;height:${size}px"><span class="tt-me-pulse"></span><span class="tt-me-face">${renderToStaticMarkup(<MyDogPicture dog={dog} className="h-full w-full" />)}</span></div>`,
+  iconSize: [size, size],
+  iconAnchor: [size / 2, size / 2],
+  popupAnchor: [0, -size / 2],
+})
 
 export const strayIcon = (size) =>
   memo(`stray:${size}`, () => L.divIcon({
