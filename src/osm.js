@@ -1,9 +1,13 @@
 import { offset } from './geo'
 
+// Public, keyless Overpass servers, tried in order. Private.coffee and VK Maps
+// welcome apps with no rate limit; the main overpass-api.de instance discourages
+// website traffic, so it is only the last resort. kumi.systems was retired.
+// See https://wiki.openstreetmap.org/wiki/Overpass_API#Public_Overpass_API_instances
 const SERVERS = [
-  'https://overpass-api.de/api/interpreter',
   'https://overpass.private.coffee/api/interpreter',
-  'https://overpass.kumi.systems/api/interpreter',
+  'https://maps.vk.com/osm/tools/overpass/api/interpreter',
+  'https://overpass-api.de/api/interpreter',
 ]
 const RADIUS_M = 3000
 const CACHE_HOURS = 24
@@ -128,7 +132,9 @@ export async function fetchNearby(center) {
       const data = parse(await fetchFrom(url, body, 15000))
       writeCache(center, data)
       return { ...data, live: true }
-    } catch { /* try the next server */ }
+    } catch (e) {
+      console.warn(`[TailTrail] Live place search failed on ${new URL(url).host}: ${e?.message ?? e}`)
+    }
   }
   return sampleNearby(center)
 }
