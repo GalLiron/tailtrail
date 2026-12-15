@@ -240,7 +240,7 @@ export default function LeafletMap({
       {canReportStray && !reporting && (
         <button
           onClick={() => setReporting(true)}
-          className="absolute right-3 top-3 z-[500] flex items-center gap-1 rounded-full border-2 border-ink bg-[#F2B33D] px-3 py-1.5 text-xs font-bold shadow-md hover:brightness-95"
+          className="absolute right-3 top-3 z-[500] flex items-center gap-1 rounded-full border-2 border-ink bg-red-600 px-3 py-1.5 text-xs font-bold text-white shadow-md hover:bg-red-700"
         >
           <Dog size={14} /> Report a stray
         </button>
