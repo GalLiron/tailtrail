@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import L from 'leaflet'
-import { Circle, MapContainer, Marker, Popup, TileLayer, useMap, useMapEvents } from 'react-leaflet'
+import { Circle, MapContainer, Marker, Popup, useMap, useMapEvents } from 'react-leaflet'
+import 'maplibre-gl/dist/maplibre-gl.css'
+import { maplibreGL } from '@maplibre/maplibre-gl-leaflet'
 import { Dog, LocateFixed, Loader2, Maximize2 } from 'lucide-react'
 import DogCard from './DogCard'
 import ParkCard from './ParkCard'
@@ -18,6 +20,21 @@ const VARIANTS = {
   phone: { zoom: 14, dog: 40, pin: 32, card: 'w-[220px]', zoomControl: false, me: 18, meDog: 36, stray: 28 },
   embed: { zoom: 14, dog: 48, pin: 38, card: 'w-64', zoomControl: true, me: 20, meDog: 42, stray: 32 },
   full: { zoom: 15, dog: 56, pin: 44, card: 'w-64', zoomControl: true, me: 22, meDog: 48, stray: 36 },
+}
+
+// Free, keyless OpenStreetMap basemap from OpenFreeMap (https://openfreemap.org).
+const BASEMAP_STYLE = 'https://tiles.openfreemap.org/styles/liberty'
+const BASEMAP_ATTRIBUTION = '<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/" target="_blank">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>'
+
+function BaseMap() {
+  const map = useMap()
+  useEffect(() => {
+    const layer = maplibreGL({ style: BASEMAP_STYLE, attributionControl: false })
+    layer.getAttribution = () => BASEMAP_ATTRIBUTION
+    layer.addTo(map)
+    return () => { layer.remove() }
+  }, [map])
+  return null
 }
 
 function Recenter({ center, zoom }) {
@@ -87,12 +104,7 @@ export default function LeafletMap({
         attributionControl
         className="h-full w-full"
       >
-        <TileLayer
-          url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
-          subdomains="abcd"
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-          maxZoom={20}
-        />
+        <BaseMap />
         <Recenter center={center} zoom={cfg.zoom} />
         <FlyTo target={selected} />
 
