@@ -1,14 +1,15 @@
 import { useEffect, useMemo, useState } from 'react'
 import L from 'leaflet'
 import { Circle, MapContainer, Marker, Popup, TileLayer, useMap, useMapEvents } from 'react-leaflet'
-import { Dog, LocateFixed, Loader2, Maximize2 } from 'lucide-react'
+import { ChevronDown, Dog, LocateFixed, Loader2, Maximize2 } from 'lucide-react'
 import DogCard from './DogCard'
 import ParkCard from './ParkCard'
 import BusinessCard from './BusinessCard'
 import StrayCard from './StrayCard'
 import StrayReport from './StrayReport'
 import { businessIcon, dogIcon, meIcon, myDogIcon, parkIcon, strayIcon } from './mapIcons'
-import { useMyDogs } from './MyDogs'
+import { MyDogPicture, useMyDogs, useWalkingDog } from './MyDogs'
+import { setWalkingDog } from '../myDogs'
 import { useDogStatus } from './DogStatus'
 import { useNearby } from './Nearby'
 import { useStrays } from './Strays'
@@ -68,8 +69,10 @@ export default function LeafletMap({
   const [reporting, setReporting] = useState(false)
   const [draft, setDraft] = useState(null)
   const [radius, setRadius] = useState(150)
-  // Your first dog stands in for the "you are here" dot; no dog yet keeps the dot.
-  const myDog = useMyDogs()[0]
+  // The dog you're out with stands in for the "you are here" dot; no dog yet keeps the dot.
+  const myDogs = useMyDogs()
+  const myDog = useWalkingDog()
+  const [picking, setPicking] = useState(false)
   const youIcon = useMemo(
     () => (myDog ? myDogIcon(myDog, cfg.meDog) : meIcon(cfg.me)),
     [myDog, cfg.meDog, cfg.me],
@@ -192,6 +195,35 @@ export default function LeafletMap({
         {locating === 'asking' ? <Loader2 size={14} className="animate-spin" /> : <LocateFixed size={14} />}
         {locating === 'found' ? 'Near me ✓' : 'Near me'}
       </button>
+
+      {myDogs.length > 1 && variant !== 'phone' && !reporting && (
+        <div className="absolute bottom-6 left-3 z-[500]">
+          {picking && (
+            <ul className="mb-2 max-h-48 overflow-auto rounded-2xl border-2 border-ink bg-white p-1 shadow-md">
+              {myDogs.map((d) => (
+                <li key={d.id}>
+                  <button
+                    onClick={() => { setWalkingDog(d.id); setPicking(false) }}
+                    className={`flex w-full items-center gap-2 rounded-xl px-2 py-1 text-left text-xs font-bold hover:bg-apricot${d.id === myDog?.id ? ' bg-[#DBEAFE]' : ''}`}
+                  >
+                    <MyDogPicture dog={d} className="h-6 w-6 shrink-0" />
+                    <span className="max-w-[9rem] truncate" dir="auto">{d.name || 'Your dog'}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          <button
+            onClick={() => setPicking((p) => !p)}
+            aria-expanded={picking}
+            className="flex items-center gap-1.5 rounded-full border-2 border-ink bg-white py-1 pl-1 pr-3 text-xs font-bold shadow-md hover:bg-apricot"
+          >
+            <MyDogPicture dog={myDog} className="h-6 w-6 shrink-0 ring-2 ring-[#2563EB]" />
+            <span className="max-w-[8rem] truncate" dir="auto">Out with {myDog.name || 'your dog'}</span>
+            <ChevronDown size={14} className={picking ? 'rotate-180' : ''} />
+          </button>
+        </div>
+      )}
 
       {canReportStray && !reporting && (
         <button
