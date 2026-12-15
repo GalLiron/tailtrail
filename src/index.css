@@ -44,6 +44,10 @@ h1, h2, h3 { @apply font-heading; }
 .tt-me { position: relative; }
 .tt-me-dot { position: absolute; inset: 0; border-radius: 9999px; background: #2563EB; border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
 .tt-me-pulse { position: absolute; inset: 0; border-radius: 9999px; background: rgba(37,99,235,.35); animation: tt-me-pulse 1.8s ease-out infinite; }
+.tt-me-face { position: absolute; inset: 0; border-radius: 9999px; overflow: hidden; background: #fff; border: 3px solid #2563EB; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+.tt-me-face img, .tt-me-face svg { width: 100%; height: 100%; display: block; object-fit: cover; }
+.tt-me-dog .tt-me-pulse { animation-name: tt-me-pulse-dog; }
+@keyframes tt-me-pulse-dog { from { transform: scale(1); opacity: .9; } to { transform: scale(1.8); opacity: 0; } }
 @keyframes tt-me-pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(3); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tt-me-pulse { animation: none; transform: scale(1.8); opacity: .5; } }
 .tt-popup .leaflet-popup-content-wrapper { background: transparent; box-shadow: none; padding: 0; border-radius: 0; }

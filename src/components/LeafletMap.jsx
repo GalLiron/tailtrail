@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import L from 'leaflet'
 import { Circle, MapContainer, Marker, Popup, TileLayer, useMap, useMapEvents } from 'react-leaflet'
 import { Dog, LocateFixed, Loader2, Maximize2 } from 'lucide-react'
@@ -7,16 +7,17 @@ import ParkCard from './ParkCard'
 import BusinessCard from './BusinessCard'
 import StrayCard from './StrayCard'
 import StrayReport from './StrayReport'
-import { businessIcon, dogIcon, meIcon, parkIcon, strayIcon } from './mapIcons'
+import { businessIcon, dogIcon, meIcon, myDogIcon, parkIcon, strayIcon } from './mapIcons'
+import { useMyDogs } from './MyDogs'
 import { useDogStatus } from './DogStatus'
 import { useNearby } from './Nearby'
 import { useStrays } from './Strays'
 import { distanceKm, formatKm } from '../geo'
 
 const VARIANTS = {
-  phone: { zoom: 14, dog: 40, pin: 32, card: 'w-[220px]', zoomControl: false, me: 18, stray: 28 },
-  embed: { zoom: 14, dog: 48, pin: 38, card: 'w-64', zoomControl: true, me: 20, stray: 32 },
-  full: { zoom: 15, dog: 56, pin: 44, card: 'w-64', zoomControl: true, me: 22, stray: 36 },
+  phone: { zoom: 14, dog: 40, pin: 32, card: 'w-[220px]', zoomControl: false, me: 18, meDog: 36, stray: 28 },
+  embed: { zoom: 14, dog: 48, pin: 38, card: 'w-64', zoomControl: true, me: 20, meDog: 42, stray: 32 },
+  full: { zoom: 15, dog: 56, pin: 44, card: 'w-64', zoomControl: true, me: 22, meDog: 48, stray: 36 },
 }
 
 function Recenter({ center, zoom }) {
@@ -67,6 +68,12 @@ export default function LeafletMap({
   const [reporting, setReporting] = useState(false)
   const [draft, setDraft] = useState(null)
   const [radius, setRadius] = useState(150)
+  // Your first dog stands in for the "you are here" dot; no dog yet keeps the dot.
+  const myDog = useMyDogs()[0]
+  const youIcon = useMemo(
+    () => (myDog ? myDogIcon(myDog, cfg.meDog) : meIcon(cfg.me)),
+    [myDog, cfg.meDog, cfg.me],
+  )
   const stopReporting = () => { setReporting(false); setDraft(null) }
 
   return (
@@ -169,9 +176,9 @@ export default function LeafletMap({
         ))}
 
         {locating === 'found' && (
-          <Marker position={[center.lat, center.lng]} icon={meIcon(cfg.me)} title="You are here" zIndexOffset={1000}>
+          <Marker position={[center.lat, center.lng]} icon={youIcon} title={myDog?.name ? `You and ${myDog.name} are here` : 'You are here'} zIndexOffset={1000}>
             <ClosablePopup>
-              <div className="rounded-full border-2 border-ink bg-white px-3 py-1 text-xs font-bold shadow-md">You are here</div>
+              <div className="rounded-full border-2 border-ink bg-white px-3 py-1 text-xs font-bold shadow-md">{myDog?.name ? `You and ${myDog.name} are here` : 'You are here'}</div>
             </ClosablePopup>
           </Marker>
         )}
