@@ -86,6 +86,28 @@ export function saveMyDog(dog) {
   return set([...snapshot, { id, createdAt: Date.now(), ...clean(dog) }])
 }
 
+// Which dog you're out with right now; it becomes your "you are here" marker.
+// Missing or deleted means the first dog.
+const WALK_KEY = 'tailtrail:walking-with'
+let walkingId = (() => { try { return localStorage.getItem(WALK_KEY) } catch { return null } })()
+const walkListeners = new Set()
+
+export const subscribeWalking = (cb) => { walkListeners.add(cb); return () => walkListeners.delete(cb) }
+export const getWalkingId = () => walkingId
+export function setWalkingDog(id) {
+  walkingId = id
+  walkListeners.forEach((cb) => cb())
+  try { localStorage.setItem(WALK_KEY, id) } catch { /* kept for this visit only */ }
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('storage', (e) => {
+    if (e.key !== WALK_KEY) return
+    walkingId = e.newValue
+    walkListeners.forEach((cb) => cb())
+  })
+}
+
 export const removeMyDog = (id) => set(snapshot.filter((d) => d.id !== id))
 
 // Shrinks a picked photo to a small square JPEG so it fits in localStorage.

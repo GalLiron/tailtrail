@@ -1,12 +1,20 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { Camera, Dog, Pencil, Plus, Trash2, X } from 'lucide-react'
+import { Camera, Check, Dog, Footprints, Pencil, Plus, Trash2, X } from 'lucide-react'
 import DogAvatar, { AVATAR_LOOKS } from './DogAvatar'
 import {
   MAX_BREED, MAX_NAME, MAX_TAG, MAX_TAGS, TAG_GROUPS, addCustomTag, formatAge, getMyDogs,
-  photoToDataUrl, removeMyDog, saveMyDog, subscribeMyDogs, toggleTag,
+  getWalkingId, photoToDataUrl, removeMyDog, saveMyDog, setWalkingDog, subscribeMyDogs,
+  subscribeWalking, toggleTag,
 } from '../myDogs'
 
 export const useMyDogs = () => useSyncExternalStore(subscribeMyDogs, getMyDogs)
+
+// The dog you're out with: the one you picked, else your first dog.
+export function useWalkingDog() {
+  const dogs = useMyDogs()
+  const id = useSyncExternalStore(subscribeWalking, getWalkingId)
+  return dogs.find((d) => d.id === id) ?? dogs[0]
+}
 
 // Your dog's picture: the uploaded photo, or the drawn avatar you picked.
 export function MyDogPicture({ dog, className = '' }) {
@@ -227,6 +235,7 @@ function MyDogForm({ initial, onClose }) {
 
 export default function MyDogs() {
   const myDogs = useMyDogs()
+  const walking = useWalkingDog()
   const [editing, setEditing] = useState(null) // null = closed, {} = new dog, dog = edit
   const close = useCallback(() => setEditing(null), [])
 
@@ -266,7 +275,19 @@ export default function MyDogs() {
                       ))}
                     </div>
                   )}
-                  <div className="mt-auto pt-3">
+                  <div className="mt-auto flex flex-col gap-2 pt-3">
+                    {myDogs.length > 1 && (walking?.id === d.id ? (
+                      <p className="flex items-center justify-center gap-1 rounded-full bg-[#DBEAFE] px-2 py-1.5 text-xs font-bold text-[#1D4ED8]">
+                        <Check size={14} /> Out with you on the map
+                      </p>
+                    ) : (
+                      <button
+                        onClick={() => setWalkingDog(d.id)}
+                        className="flex w-full items-center justify-center gap-1 rounded-full border-2 border-ink bg-white px-2 py-1.5 text-xs font-bold transition hover:bg-apricot"
+                      >
+                        <Footprints size={14} /> Going out with {d.name || 'this dog'}
+                      </button>
+                    ))}
                     <button
                       onClick={() => setEditing(d)}
                       className="flex w-full items-center justify-center gap-1 rounded-full border-2 border-ink bg-peach px-2 py-1.5 text-xs font-bold transition hover:bg-apricot"
